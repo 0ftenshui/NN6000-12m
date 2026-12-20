@@ -1,0 +1,12 @@
+#!/bin/sh
+# 配置 daeuniverse APK 软件源（honk / luci-app-honk 在线升级用）
+# 参考：https://daeuniverse.org/zh-CN/openwrt/
+# ImmortalWrt 内核自带 BTF，因此只需要 packages 源，不需要 kmods/vmlinux-btf 源。
+
+mkdir -p /etc/apk/repositories.d
+
+cat > /etc/apk/repositories.d/daeuniverse.list <<'EOF'
+@daeuniverse https://openwrt.daeuniverse.org/25.12/packages/aarch64_cortex-a53/packages.adb
+EOF
+
+echo "✓ daeuniverse APK 软件源已配置 (honk)"
