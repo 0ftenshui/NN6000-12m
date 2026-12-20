@@ -55,7 +55,7 @@ main() {
     clone_geo2txt
     clone_xuanranran_packages
     clone_gecoosac
-    clone_daede
+    prepare_honk_package
     clone_openclash
     clone_nikki
     install_feeds

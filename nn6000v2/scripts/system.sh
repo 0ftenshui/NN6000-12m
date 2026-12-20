@@ -14,6 +14,8 @@ fix_default_set() {
     install -Dm544 "$BASE_PATH/patches/991_custom_settings" "$BUILD_DIR/package/base-files/files/etc/uci-defaults/991_custom_settings"
     install -Dm544 "$BASE_PATH/patches/992_network_config.sh" "$BUILD_DIR/package/base-files/files/etc/uci-defaults/992_network_config.sh"
     install -Dm544 "$BASE_PATH/patches/994_set_apk_repos" "$BUILD_DIR/package/base-files/files/etc/uci-defaults/994_set_apk_repos"
+    install -Dm644 "$BASE_PATH/patches/daeuniverse.pem" "$BUILD_DIR/package/base-files/files/etc/apk/keys/daeuniverse.pem"
+    install -Dm544 "$BASE_PATH/patches/995_daeuniverse_repo" "$BUILD_DIR/package/base-files/files/etc/uci-defaults/995_daeuniverse_repo"
     
     if [ -f "$BUILD_DIR/package/emortal/autocore/files/tempinfo" ]; then
         if [ -f "$BASE_PATH/patches/tempinfo" ]; then

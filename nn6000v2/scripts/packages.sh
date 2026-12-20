@@ -358,10 +358,25 @@ clone_gecoosac() {
         "$OPENWRT_PACKAGES_DIR/luci-app-gecoosac"
 }
 
-clone_daede() {
-    clone_packages "luci-app-daede" \
-        "${GITHUB_BASE}kenzok8/openwrt-daede.git" \
-        "$OPENWRT_PACKAGES_DIR/luci-app-daede"
+prepare_honk_package() {
+    local FEED_HONK_DIR="$BUILD_DIR/feeds/daeuniverse/honk"
+    local HONK_PKG_DIR="$BUILD_DIR/package/honk"
+
+    if [ ! -d "$FEED_HONK_DIR/files" ]; then
+        echo "错误：未找到 daeuniverse feed 的 honk/files 目录: $FEED_HONK_DIR" >&2
+        exit 1
+    fi
+
+    # honk 使用官方 GitHub Release 的静态构建（见 nn6000v2/packages/honk/Makefile），
+    # 这里复用上游 feed 的 init 脚本、UCI 配置与默认 config.dae。
+    rm -rf "$HONK_PKG_DIR"
+    mkdir -p "$HONK_PKG_DIR"
+    cp -f "$BASE_PATH/packages/honk/Makefile" "$HONK_PKG_DIR/Makefile"
+    cp -rf "$FEED_HONK_DIR/files" "$HONK_PKG_DIR/files"
+
+    # 删除 feed 里的 honk 源码包，避免与本地预编译包同名冲突
+    rm -rf "$FEED_HONK_DIR"
+    echo "✓ honk 预编译包已准备（官方静态二进制 + 上游 init/config）"
 }
 
 clone_openclash() {

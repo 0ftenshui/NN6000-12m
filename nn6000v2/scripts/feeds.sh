@@ -21,6 +21,10 @@ update_feeds() {
         echo "src-git passwall https://github.com/Openwrt-Passwall/openwrt-passwall.git;main" >>"$FEEDS_PATH"
     fi
 
+    if ! grep -q "daeuniverse/openwrt-packages" "$FEEDS_PATH"; then
+        echo "src-git daeuniverse https://github.com/daeuniverse/openwrt-packages.git" >>"$FEEDS_PATH"
+    fi
+
     if [ ! -f "$BUILD_DIR/include/bpf.mk" ]; then
         touch "$BUILD_DIR/include/bpf.mk"
     fi
