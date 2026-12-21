@@ -55,6 +55,7 @@ main() {
     clone_geo2txt
     clone_xuanranran_packages
     clone_gecoosac
+    prepare_libffi_package
     prepare_honk_package
     clone_openclash
     clone_nikki

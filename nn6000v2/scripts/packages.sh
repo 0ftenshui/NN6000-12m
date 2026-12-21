@@ -358,6 +358,22 @@ clone_gecoosac() {
         "$OPENWRT_PACKAGES_DIR/luci-app-gecoosac"
 }
 
+prepare_libffi_package() {
+    local LIBFFI_PKG_DIR="$BUILD_DIR/package/libs/libffi"
+
+    if [ -f "$LIBFFI_PKG_DIR/Makefile" ]; then
+        echo "libffi 包已存在，跳过补充"
+        return 0
+    fi
+
+    # VIKINGYFY/immortalwrt 当前 main 分支缺少 package/libs/libffi，
+    # 而 feeds/packages 的 glib2-gobject 依赖 +libffi，缺少该包会导致
+    # glib2 编译时回退到 meson libffi.wrap，并在打包时报缺少 libffi.so.8。
+    mkdir -p "$LIBFFI_PKG_DIR"
+    cp -f "$BASE_PATH/packages/libffi/Makefile" "$LIBFFI_PKG_DIR/Makefile"
+    echo "✓ 已补充 libffi 包定义（glib2-gobject 依赖）"
+}
+
 prepare_honk_package() {
     local FEED_HONK_DIR="$BUILD_DIR/feeds/daeuniverse/honk"
     local HONK_PKG_DIR="$BUILD_DIR/package/honk"
